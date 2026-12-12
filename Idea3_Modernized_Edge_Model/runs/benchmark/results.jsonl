@@ -1,0 +1,14 @@
+{"name": "best.pt[FP32]", "mean_ms": 13.362, "p50_ms": 11.972, "p95_ms": 22.958, "fps": 74.84, "runs": 200, "params_M": 3.14, "size_MB": 6.51}
+{"name": "best.pt[FP16]", "mean_ms": 15.36, "p50_ms": 12.589, "p95_ms": 27.795, "fps": 65.1, "runs": 200, "params_M": 3.14, "size_MB": 6.51}
+{"name": "best.pt[FP32]", "mean_ms": 15.226, "p50_ms": 12.949, "p95_ms": 28.254, "fps": 65.68, "runs": 200, "params_M": 2.61, "size_MB": 5.51}
+{"name": "best.pt[FP16]", "mean_ms": 15.809, "p50_ms": 14.735, "p95_ms": 24.274, "fps": 63.26, "runs": 200, "params_M": 2.61, "size_MB": 5.51}
+{"name": "best.pt[FP32]", "mean_ms": 13.137, "p50_ms": 11.961, "p95_ms": 20.447, "fps": 76.12, "runs": 200, "params_M": 3.01, "size_MB": 6.25}
+{"name": "best.pt[FP16]", "mean_ms": 12.116, "p50_ms": 10.906, "p95_ms": 18.472, "fps": 82.53, "runs": 200, "params_M": 3.01, "size_MB": 6.25}
+{"name": "best.onnx[ONNX-FP32]", "mean_ms": 6.006, "p50_ms": 5.778, "p95_ms": 8.957, "fps": 166.49, "runs": 200, "size_MB": 12.27}
+{"name": "best_int8dyn.onnx[ONNX-FP32]", "mean_ms": 627.919, "p50_ms": 629.558, "p95_ms": 657.209, "fps": 1.59, "runs": 200, "size_MB": 3.36}
+{"name": "best.onnx[infer]", "mean_ms": 7.846, "p50_ms": 6.877, "p95_ms": 12.027, "fps": 127.45, "runs": 200, "size_MB": 12.27}
+{"name": "best_int8dyn.onnx[infer]", "mean_ms": 612.617, "p50_ms": 630.627, "p95_ms": 659.167, "fps": 1.63, "runs": 200, "size_MB": 3.36}
+{"name": "best_trt_fp16.engine[infer]", "mean_ms": 5.045, "p50_ms": 5.025, "p95_ms": 6.662, "fps": 198.23, "runs": 200, "size_MB": 53.65}
+{"name": "best_trt_int8.engine[infer]", "mean_ms": 4.698, "p50_ms": 4.64, "p95_ms": 5.792, "fps": 212.87, "runs": 200, "size_MB": 42.67}
+{"name": "best.pt[FP32]", "mean_ms": 19.094, "p50_ms": 16.69, "p95_ms": 33.867, "fps": 52.37, "runs": 200, "params_M": 2.59, "size_MB": 5.47}
+{"name": "best.pt[FP16]", "mean_ms": 17.251, "p50_ms": 15.782, "p95_ms": 25.171, "fps": 57.97, "runs": 200, "params_M": 2.59, "size_MB": 5.47}

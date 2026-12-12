@@ -1,0 +1,45 @@
+════════════════════════════════════════════════════════════════
+ AFTER REBOOT — NVIDIA driver install (Team 12 project)
+════════════════════════════════════════════════════════════════
+
+WHY: The first driver install hung and left Windows with a
+     "pending reboot" state. Rebooting completes the cleanup.
+
+════════════ STEP 1: REBOOT ════════════
+Save your work → Start menu → Restart.
+
+════════════ STEP 2: AFTER WINDOWS STARTS ════════════
+Double-click this file (in the project folder):
+
+    INSTALL_NVIDIA_DRIVER.bat
+
+→ Click "Yes" on the ONE UAC prompt it shows.
+→ A black window shows progress (kills old processes,
+   installs driver 621.14 silently, up to 25 min timeout).
+→ At the end it prints a RESULT LOG. Look for:
+     "nvidia-smi: NVIDIA GeForce RTX 4050 ... 621.14"  = SUCCESS ✅
+
+NOTE: Your screen may flicker/go black briefly while the
+      driver swaps — that's normal. It comes back.
+
+════════════ STEP 3: VERIFY (or just reopen OpenCode) ════════════
+Open a terminal in the project folder and run:
+
+    venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available())"
+
+  → True  = DONE! Start training:
+      venv\Scripts\python.exe src\train.py --model yolo8n.pt --epochs 2
+  → False = restart the laptop once more, then check again.
+
+════════════ IF THE INSTALL FAILS ════════════
+- Log file: C:\vivek\chowdary\AppData\Local\Temp\opencode\driver_install.log
+- Installer: C:\vivek\chowdary\AppData\Local\Temp\opencode\nvidia-621.14-notebook.exe
+  (you can also just double-click the installer directly)
+- Fallback (if driver update keeps failing): the project can run on
+  CPU, but GPU is strongly recommended for training speed.
+
+════════════ ALREADY-COMPLETE WORK (safe, on disk) ════════════
+✅ Python environment: torch 2.14.1+cu130, ultralytics, TensorRT, ONNX
+✅ VisDrone dataset: 17,258 files (train/val/test-dev), visdrone.yaml
+✅ Sanity checks: docs/dataset_stats.md + 20 sample images
+✅ Code: train/export/benchmark scripts + E2L-Next (SE) model builder

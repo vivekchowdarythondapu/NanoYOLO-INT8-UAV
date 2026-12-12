@@ -1,0 +1,38 @@
+{
+  "weights": "D:\\Projects\\Team12_UAV_EdgeCloud_Detection\\Idea3_Modernized_Edge_Model\\runs\\train\\e2l_next_yolov8n\\weights\\best.pt",
+  "artifacts": [
+    {
+      "path": "D:\\Projects\\Team12_UAV_EdgeCloud_Detection\\Idea3_Modernized_Edge_Model\\runs\\train\\e2l_next_yolov8n\\weights\\best.onnx",
+      "type": "onnx_fp32",
+      "size_MB": 12.27,
+      "metrics": {
+        "mAP50": 0.3106,
+        "mAP50_95": 0.1757,
+        "precision": 0.4374,
+        "recall": 0.3349
+      }
+    },
+    {
+      "path": "D:\\Projects\\Team12_UAV_EdgeCloud_Detection\\Idea3_Modernized_Edge_Model\\runs\\train\\e2l_next_yolov8n\\weights\\best_trt_fp16.engine",
+      "type": "trt_fp16",
+      "size_MB": 53.65,
+      "metrics": {
+        "mAP50": 0.3101,
+        "mAP50_95": 0.1753,
+        "precision": 0.4399,
+        "recall": 0.3339
+      }
+    },
+    {
+      "path": "D:\\Projects\\Team12_UAV_EdgeCloud_Detection\\Idea3_Modernized_Edge_Model\\runs\\train\\e2l_next_yolov8n\\weights\\best_trt_int8.engine",
+      "type": "trt_int8",
+      "size_MB": 42.67,
+      "metrics": {
+        "mAP50": 0.2963,
+        "mAP50_95": 0.1661,
+        "precision": 0.4262,
+        "recall": 0.3236
+      }
+    }
+  ]
+}

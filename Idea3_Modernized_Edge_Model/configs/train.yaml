@@ -1,0 +1,41 @@
+# Training configuration — Idea3_Modernized_Edge_Model
+# Entry point: python src/train.py --config configs/train.yaml --model yolo11n.pt
+#
+# All baseline models MUST use identical settings (same dataset/epochs/seed/imgsz)
+# for a fair comparison — see PLAN.md "Fairness rules".
+
+# dataset
+data: data/visdrone/visdrone.yaml   # created by src/datasets/download_visdrone.py (auto-written after download)
+
+# models to compare (Phase 2 baselines + Phase 3 ours)
+#   baselines: yolov8n.pt, yolo11n.pt  (official ultralytics asset names)
+#   ours:      runs/e2l_next/e2l_next_yolov8n.pt  (YOLOv8n + SE — src/models/se_yolo.py)
+models:
+  - yolov8n.pt
+  - yolo11n.pt
+
+# training protocol (identical for every model)
+epochs: 150
+imgsz: 640
+batch: 16          # RTX 4050 6GB — reduce to 8 if CUDA OOM
+seed: 0
+device: 0          # GPU id
+# NOTE (2026-11-10): workers=4 was briefly dropped to 2 during the post-partition
+# memory crisis (28 GB commit limit, workers=4 spawned 8 torch procs ~12 GB and
+# hung). The paging file was then fixed (47.7 GB limit) and full-speed training
+# needs workers=4 (with workers=2 the GPU sat at 1% waiting for data: 5 min/epoch
+# vs 1.6). workers=4 RESTORED — also matches the Phase-2 baseline protocol.
+workers: 4
+optimizer: auto    # ultralytics auto (SGD/AdamW schedule)
+patience: 30       # early stopping
+
+# augmentation (keep default ultralytics augs for fairness unless stated)
+# scale: 0.5  fliplr: 0.5  mosaic: 1.0  (defaults)
+
+# export / compression (Phase 4)
+export:
+  format: onnx
+  half: false          # FP16 export flag
+  dynamic: false
+  opset: 17
+  int8_calibration_images: 300   # number of val images used for INT8 calibration

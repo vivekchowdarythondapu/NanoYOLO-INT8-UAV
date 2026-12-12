@@ -1,0 +1,24 @@
+# Idea3_Modernized_Edge_Model — Python dependencies
+# Install order matters only for CUDA wheels; pip resolves automatically.
+
+# Core deep learning (CUDA build from PyPI on Windows)
+torch>=2.15
+torchvision>=0.29
+
+# YOLO training/eval (Ultralytics YOLOv8 / YOLO11)
+ultralytics>=8.3
+
+# Data & visualization
+opencv-python
+numpy
+pandas
+matplotlib
+pyyaml
+tqdm
+
+# Export & compression
+onnx>=1.17
+onnxruntime-gpu>=1.20
+
+# Evaluation (COCO-style mAP)
+pycocotools

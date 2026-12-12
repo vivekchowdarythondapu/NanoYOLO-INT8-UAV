@@ -1,0 +1,43 @@
+# ============================================================
+#  Team 12 — Nano-YOLO / VisDrone INT8 project
+#  Keeps: source, configs, run logs/plots, paper source, docs
+#  Drops: virtualenv, dataset images, weights/engines (~8.7 GB)
+# ============================================================
+
+# --- Python ---
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# --- Dataset (1.9 GB; regenerate with scripts in data/visdrone/) ---
+**/VisDrone2019-DET-*/
+**/data/**/*.cache
+*.cache
+
+# --- Model weights & engines (~270 MB; regenerable by training) ---
+*.pt
+*.onnx
+*.engine
+*.onnx_data
+
+# --- Local logs (resume.log is 32 MB) ---
+logs/
+*.log
+pagefix_log.txt
+
+# --- Dataset sample images (VisDrone images are not ours to redistribute) ---
+**/dataset_samples/
+
+# --- One-off local utilities ---
+FIX_PAGEFILE.bat
+
+# --- OS / editor noise ---
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+IEEE_Paper/
+Paper_12_Study_and_Research_Proposal.md
